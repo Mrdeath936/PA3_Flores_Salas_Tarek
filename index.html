@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>TechStore - Carrito de Compras</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>TechStore</h1>
+    <p>Tu tienda de tecnología en línea</p>
+    <div class="promo" id="promo">
+      ⚡ Oferta del día: 10% de descuento en productos seleccionados.
+      <span id="promo-timer"></span>
+    </div>
+    <nav class="nav">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Buscar producto (tecléa para filtrar)..."
+      />
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- LISTA DE PRODUCTOS -->
+    <section class="products-section">
+      <h2>Productos</h2>
+      <div id="products-container" class="products"></div>
+    </section>
+
+    <!-- CARRITO -->
+    <aside class="cart-section">
+      <h2>Carrito de compras</h2>
+      <ul id="cart-items"></ul>
+      <div class="cart-summary">
+        <p><strong>Subtotal:</strong> S/ <span id="cart-subtotal">0.00</span></p>
+        <p><strong>Envío:</strong> S/ <span id="cart-shipping">0.00</span></p>
+        <p><strong>Total:</strong> S/ <span id="cart-total">0.00</span></p>
+      </div>
+      <button id="clear-cart-btn" class="btn btn-secondary">
+        Vaciar carrito
+      </button>
+    </aside>
+  </main>
+
+  <!-- FORMULARIO DE CLIENTE (para eventos de foco) -->
+  <section class="checkout-section">
+    <h2>Datos del cliente</h2>
+    <form id="checkout-form">
+      <div class="form-group">
+        <label for="name">Nombre completo</label>
+        <input type="text" id="name" name="name" placeholder="Escribe tu nombre" />
+      </div>
+      <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" />
+      </div>
+      <div class="form-group">
+        <label for="shipping">Tipo de envío</label>
+        <select id="shipping" name="shipping">
+          <option value="standard">Estándar</option>
+          <option value="express">Express</option>
+          <option value="pickup">Recojo en tienda</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Realizar pedido</button>
+    </form>
+    <p id="order-message" class="order-message"></p>
+  </section>
+
+  <!-- BOTÓN PARA EVENTO DE DESPLAZAMIENTO -->
+  <button id="back-to-top" class="back-to-top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

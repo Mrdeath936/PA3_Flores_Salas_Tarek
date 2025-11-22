@@ -1,0 +1,351 @@
+/* ==================== VARIABLES ==================== */
+:root {
+  --color-bg: #f5f7fb;
+  --color-card: #ffffff;
+  --color-primary: #1d3557;
+  --color-primary-soft: #457b9d;
+  --color-accent: #e63946;
+  --color-text: #333;
+  --radius: 8px;
+  --shadow-soft: 0 6px 14px rgba(0, 0, 0, 0.08);
+  --transition-fast: 0.2s ease-out;
+  --transition-normal: 0.3s ease;
+}
+
+/* ==================== RESETEO BÁSICO ==================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #edf2f4 0%, #f5f7fb 45%, #e5ecf5 100%);
+  color: var(--color-text);
+}
+
+/* ==================== HEADER ==================== */
+.header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #14213d 100%);
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow-soft);
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.header p {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.header.scrolled {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nav {
+  margin-top: 15px;
+}
+
+/* ==================== BUSCADOR ==================== */
+#search-input {
+  width: 80%;
+  max-width: 420px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  outline: none;
+  backdrop-filter: blur(6px);
+  transition: border var(--transition-normal), background var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+#search-input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+#search-input:focus {
+  border-color: #fff;
+  background: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+/* ==================== PROMO / TEMPORIZADOR ==================== */
+.promo {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  padding: 5px 10px;
+  display: inline-block;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* ==================== LAYOUT PRINCIPAL ==================== */
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  align-items: flex-start;
+}
+
+/* Tarjetas genéricas */
+.products-section,
+.cart-section {
+  background-color: var(--color-card);
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.products-section::before,
+.cart-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at top left, rgba(69, 123, 157, 0.18), transparent 60%);
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+.products-section:hover::before,
+.cart-section:hover::before {
+  opacity: 1;
+}
+
+.products-section h2,
+.cart-section h2,
+.checkout-section h2 {
+  margin-bottom: 6px;
+}
+
+/* PRODS vs CARRITO */
+.products-section {
+  flex: 2;
+}
+
+.cart-section {
+  flex: 1;
+}
+
+/* ==================== PRODUCTOS ==================== */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.product-card {
+  border-radius: var(--radius);
+  border: 1px solid #e0e5f0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal),
+    border-color var(--transition-normal), translate var(--transition-normal);
+}
+
+.product-card h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.product-card p {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.product-card .price {
+  font-weight: bold;
+  margin: 6px 0 10px 0;
+  color: var(--color-primary);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+  border-color: rgba(69, 123, 157, 0.6);
+}
+
+/* ==================== BOTONES ==================== */
+.btn {
+  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-primary));
+  border: none;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    filter var(--transition-fast), background-position 0.3s;
+  background-size: 160% 160%;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(69, 123, 157, 0.4);
+  filter: brightness(1.03);
+  background-position: 100% 0;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--color-accent), #b02130);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 4px 10px rgba(230, 57, 70, 0.5);
+}
+
+/* ==================== CARRITO ==================== */
+#cart-items {
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  padding-right: 4px;
+}
+
+.cart-item {
+  border-bottom: 1px dashed #e0e5f0;
+  padding: 6px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.cart-item span {
+  flex: 1;
+}
+
+.cart-summary {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid #dde3ef;
+}
+
+.cart-summary p {
+  margin: 2px 0;
+}
+
+/* ==================== CHECKOUT / FORMULARIO ==================== */
+.checkout-section {
+  background-color: var(--color-card);
+  margin: 0 20px 20px 20px;
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.checkout-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at bottom right, rgba(230, 57, 70, 0.15), transparent 55%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  pointer-events: none;
+}
+
+.checkout-section:hover::before {
+  opacity: 1;
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #ccd3e4;
+  background-color: #f9fbff;
+  outline: none;
+  transition: border var(--transition-normal), box-shadow var(--transition-normal),
+    background var(--transition-normal), transform var(--transition-fast);
+}
+
+/* foco (se activa también desde JS con .input-focus) */
+.form-group input.input-focus,
+.form-group select.input-focus {
+  border-color: var(--color-primary-soft);
+  box-shadow: 0 0 0 2px rgba(69, 123, 157, 0.35);
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.order-message {
+  margin-top: 10px;
+  font-weight: bold;
+  min-height: 20px;
+}
+
+/* ==================== BOTÓN IR ARRIBA ==================== */
+.back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: none;
+  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-primary));
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    opacity var(--transition-fast);
+  opacity: 0;
+}
+
+.back-to-top.show {
+  display: block;
+  opacity: 1;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(69, 123, 157, 0.6);
+}
+
+/* ==================== RESPONSIVO ==================== */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+}
